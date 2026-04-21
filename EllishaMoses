@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ellisha Moses — E-Commerce Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1714;
+      --cream: #f5f0e8;
+      --warm: #e8dfd0;
+      --gold: #b8975a;
+      --gold-light: #d4b47a;
+      --muted: #7a7068;
+      --rule: #c8bfb0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(184,151,90,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(184,151,90,0.05) 0%, transparent 50%),
+        var(--cream);
+      z-index: 0;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5rem 4rem;
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.1s;
+    }
+
+    .hero-top .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-top nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .hero-top nav a {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .hero-top nav a:hover { color: var(--gold); }
+
+    .hero-center {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 4rem 4rem 4rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(4rem, 10vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-role {
+      margin-top: 2.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      max-width: 42ch;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.6s;
+    }
+
+    .hero-tagline {
+      margin-top: 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--ink);
+      max-width: 50ch;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.75s;
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 2rem 4rem;
+      border-top: 1px solid var(--rule);
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .hero-contact {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .hero-contact a {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .hero-contact a:hover { color: var(--gold); }
+
+    .scroll-cue {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .scroll-cue::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 7rem 4rem;
+      position: relative;
+    }
+
+    section + section {
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 0 0 50px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    /* ── PROFILE ── */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .profile-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.15;
+    }
+
+    .profile-heading em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .profile-body {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.85;
+    }
+
+    .profile-body p + p { margin-top: 1.2rem; }
+
+    /* ── EXPERIENCE ── */
+    .experience-list { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--rule);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .exp-item.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .exp-item:first-child { border-top: 1px solid var(--rule); }
+
+    .exp-meta {
+      padding-top: 0.25rem;
+    }
+
+    .exp-date {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .exp-company {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .exp-location {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rule);
+      margin-top: 0.4rem;
+    }
+
+    .exp-content {}
+
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .exp-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      background: transparent;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .tag:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── ACHIEVEMENTS ── */
+    .achievements-bg {
+      background: var(--ink);
+    }
+
+    .achievements-bg .section-label { color: var(--gold-light); }
+    .achievements-bg .section-label::after { background: var(--gold-light); }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+      margin-top: 0.5rem;
+    }
+
+    .achievement-card {
+      background: #221e1a;
+      padding: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease, background 0.3s;
+    }
+
+    .achievement-card.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .achievement-card:hover { background: #2a2520; }
+
+    .achievement-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+
+    .achievement-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #a09888;
+    }
+
+    .achievement-text strong {
+      color: var(--cream);
+      font-weight: 400;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 3rem;
+    }
+
+    .skill-group {}
+
+    .skill-group-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .skill-list li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .skill-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    /* ── EDUCATION ── */
+    .education-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 2rem;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .edu-item.visible { opacity: 1; transform: none; }
+
+    .edu-year {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      padding-top: 0.15rem;
+    }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      border-top: 1px solid #2a2520;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #7a7068;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: #3a332e;
+      width: 100%;
+      padding-top: 2rem;
+      border-top: 1px solid #2a2520;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-top { padding: 1.5rem 1.5rem; }
+      .hero-top nav { display: none; }
+      .hero-center { padding: 3rem 1.5rem; }
+      .hero-bottom { padding: 1.5rem; flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .hero-contact { flex-wrap: wrap; gap: 1.2rem; }
+      section { padding: 5rem 1.5rem; }
+      .profile-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+      .edu-item { grid-template-columns: 100px 1fr; gap: 1rem; }
+      footer { padding: 2.5rem 1.5rem; }
+      .footer-links { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-name { font-size: clamp(3rem, 14vw, 4rem); }
+      .achievements-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+
+    <header class="hero-top">
+      <div class="logo">Ellisha Moses</div>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+    </header>
+
+    <div class="hero-center">
+      <p class="hero-eyebrow">E-Commerce Manager &nbsp;·&nbsp; Digital &amp; Luxury Fashion</p>
+      <h1 class="hero-name">Ellisha<br /><em>Moses</em></h1>
+      <p class="hero-role">North London, UK &nbsp;·&nbsp; Available for new opportunities</p>
+      <p class="hero-tagline">Full-stack e-commerce ownership across luxury fashion — from Shopify Liquid builds to Klaviyo strategy, returns analytics, and commercial reporting.</p>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-contact">
+        <a href="mailto:ellisha.moses01@gmail.com">ellisha.moses01@gmail.com</a>
+        <a href="tel:07887338766">07887 338 766</a>
+        <a href="#experience">View Experience ↓</a>
+      </div>
+      <div class="scroll-cue">Scroll</div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <section id="profile">
+    <p class="section-label">Profile</p>
+    <div class="profile-grid">
+      <h2 class="profile-heading">
+        Digital fluency meets<br /><em>luxury brand instinct</em>
+      </h2>
+      <div class="profile-body">
+        <p>I'm an E-Commerce Coordinator with hands-on ownership of the full digital operation of Emilia Wickstead, a luxury London fashion house. Working under the Head of E-Commerce and Digital Marketing, I take end-to-end responsibility for Shopify front-end development, website merchandising, Klaviyo email marketing, and AfterShip returns management.</p>
+        <p>I build custom collection templates, product and campaign pages from scratch, and deliver commercial returns and sales analysis to senior stakeholders each season. My background across luxury retail — Balenciaga, McQueen, Harrods — and content at Farfetch gives me both technical depth and genuine luxury brand fluency.</p>
+        <p>What sets me apart is that I operate without external developer resource. I write the Liquid, the CSS, and the copy — and I bring the commercial eye to make it convert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Work Experience</p>
+    <div class="experience-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Jul 2025 – Present</p>
+          <p class="exp-company">Emilia Wickstead</p>
+          <p class="exp-location">London, UK</p>
+        </div>
+        <div class="exp-content">
+          <p class="exp-title">E-Commerce Coordinator</p>
+          <p class="exp-desc">Sole e-commerce operator supporting the Head of E-Commerce at a luxury British fashion house. Built custom Shopify Liquid/CSS templates from scratch — including a Bridal RTW collection page, AW26 Pre-Order page (70 products, Formspree modal), and AW26 Runway gallery with portrait video and Google Sheets interest capture. Developed SS26 per-style size guides via a Liquid/metafield solution with Matrixify bulk upload. Managed all Klaviyo activity across SS26 and AW26: automated flows, campaigns, pop-up strategy, segmentation, and newsletter copy. Built monthly and end-of-season returns reports for the Finance Director using AfterShip, Ishikawa root-cause analysis, and colour-coded Excel outputs. Executed sale launches via Matrixify with multi-currency pricing (GBP/EUR/USD) and Shopify Plus Launchpad scheduling. Resolved technical integrations: Fabric Dropship, Rakuten affiliate, SWAP commerce. Recruited, onboarded and managed an e-commerce intern.</p>
+          <div class="exp-tags">
+            <span class="tag">Shopify Liquid</span>
+            <span class="tag">Klaviyo</span>
+            <span class="tag">Matrixify</span>
+            <span class="tag">AfterShip</span>
+            <span class="tag">Shopify Plus</span>
+            <span class="tag">Multi-currency</span>
+            <span class="tag">Returns Analysis</span>
+            <span class="tag">Team Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Jan 2025 – Jun 2025</p>
+          <p class="exp-company">Marella at Harrods</p>
+          <p class="exp-location">London, UK</p>
+        </div>
+        <div class="exp-content">
+          <p class="exp-title">Sales Associate (Agency)</p>
+          <p class="exp-desc">Exceeded sales targets consistently; recognised by the Head of Customer Service at Harrods for outstanding performance. Created daily end-of-day reports and maintained KPIs in Excel. Delivered personalised client experiences to drive loyalty and repeat spend in a luxury concession setting.</p>
+          <div class="exp-tags">
+            <span class="tag">Luxury Retail</span>
+            <span class="tag">KPI Reporting</span>
+            <span class="tag">Client Relations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Jan 2019 – Jan 2025</p>
+          <p class="exp-company">Bound UK</p>
+          <p class="exp-location">London, UK</p>
+        </div>
+        <div class="exp-content">
+          <p class="exp-title">Founder — Operations &amp; E-Commerce</p>
+          <p class="exp-desc">Founded and operated all aspects of the business: supplier relations, inventory control, order fulfilment, logistics, and financial record-keeping. Managed marketing content and end-to-end logistics for pop-up events and markets. Recruited and supervised freelance staff.</p>
+          <div class="exp-tags">
+            <span class="tag">Founder</span>
+            <span class="tag">E-Commerce</span>
+            <span class="tag">Operations</span>
+            <span class="tag">Event Management</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Jan 2019 – Jan 2023</p>
+          <p class="exp-company">Farfetch</p>
+          <p class="exp-location">Remote</p>
+        </div>
+        <div class="exp-content">
+          <p class="exp-title">Freelance Content Writer</p>
+          <p class="exp-desc">Produced 500+ brand-aligned luxury product descriptions across all fashion categories, maintaining editorial voice for a global audience. Collaborated cross-functionally with marketing teams to meet content deadlines at scale.</p>
+          <div class="exp-tags">
+            <span class="tag">Luxury Copywriting</span>
+            <span class="tag">Editorial Voice</span>
+            <span class="tag">Scale Content</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Aug 2017 – Dec 2018</p>
+          <p class="exp-company">Balenciaga</p>
+          <p class="exp-location">London, UK</p>
+        </div>
+        <div class="exp-content">
+          <p class="exp-title">Senior Sales Associate</p>
+          <p class="exp-desc">CRM management, VIP appointment scheduling, and follow-up communications for celebrity and high-profile clientele. Supported stock audits, shipping coordination, and inventory reconciliation using internal systems.</p>
+          <div class="exp-tags">
+            <span class="tag">VIP Client Management</span>
+            <span class="tag">CRM</span>
+            <span class="tag">Luxury Retail</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <p class="exp-date">Apr 2016 – Aug 2017</p>
+          <p class="exp-company">McQ by Alexander McQueen</p>
+          <p class="exp-location">London, UK</p>
+        </div>
+        <div class="exp-content">
+          <p class="exp-title">Senior Sales Associate</p>
+          <p class="exp-desc">Stockroom management, shift scheduling, and store merchandising in a luxury RTW environment.</p>
+          <div class="exp-tags">
+            <span class="tag">Luxury Retail</span>
+            <span class="tag">Visual Merchandising</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="achievements-bg">
+    <p class="section-label">Key Achievements</p>
+    <div class="achievements-grid">
+
+      <div class="achievement-card">
+        <div class="achievement-num">10+</div>
+        <p class="achievement-text"><strong>Custom Liquid/CSS builds</strong> completed at Emilia Wickstead with no external developer resource — including Pre-Order flows, campaign galleries, and metafield size guide systems.</p>
+      </div>
+
+      <div class="achievement-card">
+        <div class="achievement-num">500+</div>
+        <p class="achievement-text"><strong>Luxury product descriptions</strong> produced for Farfetch across all fashion categories, meeting all deadlines in collaboration with the marketing team.</p>
+      </div>
+
+      <div class="achievement-card">
+        <div class="achievement-num">★</div>
+        <p class="achievement-text"><strong>Recognised by Harrods management</strong> for outstanding sales performance and customer service excellence within a luxury concession environment.</p>
+      </div>
+
+      <div class="achievement-card">
+        <div class="achievement-num">↗</div>
+        <p class="achievement-text"><strong>Returns reporting framework</strong> built for the Finance Director and Emilia Wickstead directly, covering root-cause analysis across Pre-Fall 2025 and AW25 seasons.</p>
+      </div>
+
+      <div class="achievement-card">
+        <div class="achievement-num">2×</div>
+        <p class="achievement-text"><strong>Sale launches executed</strong> (AW25 &amp; PF25) via Matrixify with multi-currency pricing across GBP/EUR/USD and Shopify Plus Launchpad scheduling — zero developer involvement.</p>
+      </div>
+
+      <div class="achievement-card">
+        <div class="achievement-num">∞</div>
+        <p class="achievement-text"><strong>Intern recruited, onboarded and managed</strong> — built workflow documentation to support structured task delegation and improved overall team output.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills &amp; Tools</p>
+    <div class="skills-grid">
+
+      <div class="skill-group">
+        <p class="skill-group-title">E-Commerce</p>
+        <ul class="skill-list">
+          <li>Shopify (Liquid / CSS)</li>
+          <li>Metafields &amp; Matrixify</li>
+          <li>Shopify Plus / Launchpad</li>
+          <li>Website Merchandising</li>
+          <li>Collection &amp; Page Layout</li>
+          <li>Custom Template Builds</li>
+          <li>Multi-currency Pricing</li>
+          <li>Product Data Management</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Marketing</p>
+        <ul class="skill-list">
+          <li>Klaviyo — Flows &amp; Campaigns</li>
+          <li>Email HTML Design</li>
+          <li>Segmentation &amp; Pop-ups</li>
+          <li>Rakuten Affiliate</li>
+          <li>Newsletter Copy &amp; Strategy</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Data &amp; Reporting</p>
+        <ul class="skill-list">
+          <li>Excel (Pivot / VLOOKUP)</li>
+          <li>Returns Analysis (AfterShip)</li>
+          <li>Commercial Season Reports</li>
+          <li>Inventory Sync (Fabric/SWAP)</li>
+          <li>KPI &amp; Sales Tracking</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <p class="skill-group-title">Operations</p>
+        <ul class="skill-list">
+          <li>Intern Recruitment &amp; Mgmt</li>
+          <li>Stakeholder Reporting</li>
+          <li>Workflow Documentation</li>
+          <li>International Customer Care</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Education</p>
+    <div class="education-list">
+
+      <div class="edu-item">
+        <p class="edu-year">2024 – 2025</p>
+        <div>
+          <p class="edu-degree">Digital Marketing &amp; E-Commerce Certificate</p>
+          <p class="edu-school">Google</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <p class="edu-year">2015 – 2016</p>
+        <div>
+          <p class="edu-degree">Graduate Diploma, Fashion Design Technology</p>
+          <p class="edu-school">London College of Fashion</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <p class="edu-year">2010 – 2014</p>
+        <div>
+          <p class="edu-degree">BA Design in Fashion</p>
+          <p class="edu-school">Ryerson University</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <p class="edu-year">2009 – 2010</p>
+        <div>
+          <p class="edu-degree">Haute Couture Foundation</p>
+          <p class="edu-school">Academy of Fashion Fine Arts</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Ellisha Moses</div>
+    <div class="footer-links">
+      <a href="mailto:ellisha.moses01@gmail.com">Email</a>
+      <a href="tel:07887338766">Phone</a>
+      <a href="#profile">Back to top ↑</a>
+    </div>
+    <p class="footer-copy">E-Commerce Manager · Digital &amp; Luxury Fashion · North London, UK</p>
+  </footer>
+
+  <script>
+    // Scroll-triggered fade-ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.exp-item, .achievement-card, .edu-item').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Stagger achievement cards
+    document.querySelectorAll('.achievement-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.08}s`;
+    });
+  </script>
+
+</body>
+</html>
